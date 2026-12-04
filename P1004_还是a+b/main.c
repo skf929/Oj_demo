@@ -1,65 +1,26 @@
-#include <stdio.h>
-
-#define MAXN 20
-
-int graph[MAXN][MAXN];
-int visited[MAXN] = {0};
-int n;
-int first = 1;
-
-void BFS(int v)
-{
-    int queue[MAXN];
-    int front = 0, rear = 0;
-    int u, i;
-
-    visited[v] = 1;
-    queue[rear++] = v;
-
-    while (front < rear)
-    {
-        u = queue[front++];
-
-        if (!first)
-            printf(" ");
-
-        printf("%d", u);
-        first = 0;
-
-        for (i = 0; i < n; i++)
-        {
-            if (graph[u][i] == 1 && visited[i] == 0)
-            {
-                visited[i] = 1;
-                queue[rear++] = i;
-            }
-        }
-    }
-}
-
-int main(void)
-{
-    int i, j;
-
-    scanf("%d", &n);
-
-    for (i = 0; i < n; i++)
-    {
-        for (j = 0; j < n; j++)
-        {
-            scanf("%d", &graph[i][j]);
-        }
-    }
-
-    for (i = 0; i < n; i++)
-    {
-        if (visited[i] == 0)
-        {
-            BFS(i);
-        }
-    }
-
-    printf("\n");
-
-    return 0;
+#include<stdio.h>
+#include<string.h>
+int main(){
+	char a[50],b[50],res[60];
+	scanf("%s %s",a,b);
+	int i = strlen(a) - 1;
+	int j = strlen(b) - 1;
+	int k = 0;
+	int carry = 0;
+	
+	while(i >= 0 || j >= 0 || carry){
+		int x = (i >= 0)?a[i]-'0':0;
+		int y = (j >= 0)?b[j]-'0':0;
+		int sum = x + y + carry;
+		res[k++] = sum%10+'0';
+		carry = sum/10;
+		i--;
+		j--; 
+	}
+	
+	for(int t = k-1;t >= 0;t--){
+		putchar(res[t]);
+	}
+	putchar('\n');
+	return 0;
 }
